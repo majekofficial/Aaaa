@@ -94,7 +94,7 @@ function initChrome(){
  const cs=$('#cur');if(cs){cs.innerHTML=CURS.map(c=>'<option'+(c===CUR?' selected':'')+'>'+c+'</option>').join('');cs.onchange=()=>{CUR=cs.value;ls.set('cur',CUR);const s=document.body.dataset.slug;if(s&&$('#tool-form'))calculate(s,true)}}
  const mb=$('#menubtn');if(mb){const m=document.createElement('div');m.id='menu';m.hidden=true;
   const groups=[...new Set(TOOLS.map(t=>t.cat))];
-  m.innerHTML='<div class="container"><div class="subj"><a href="mathematics.html">📐 Mathematics</a><a href="physics.html">⚛️ Physics</a><a href="chemistry.html">🧪 Chemistry</a></div><input id="msearch" class="search" placeholder="Search tools..." aria-label="Search tools"><div id="mlist"></div></div>';document.body.appendChild(m);
+  m.innerHTML='<div class="container"><div class="subj"><a href="learn.html">📚 Learn</a><a href="practise.html">🎯 Practise</a><a href="library.html">📖 Library</a><a href="planner.html">🗓️ Planner</a><a href="mathematics.html">📐 Mathematics</a><a href="physics.html">⚛️ Physics</a><a href="chemistry.html">🧪 Chemistry</a></div><input id="msearch" class="search" placeholder="Search tools..." aria-label="Search tools"><div id="mlist"></div></div>';document.body.appendChild(m);
   const draw=q=>{q=(q||'').toLowerCase();$('#mlist').innerHTML=groups.map(g=>{const l=TOOLS.filter(t=>t.cat===g&&t.name.toLowerCase().includes(q));return l.length?'<h4>'+g+'</h4><div class="mg">'+l.map(t=>'<a href="'+t.id+'.html">'+t.icon+' '+t.name+'</a>').join('')+'</div>':''}).join('')||'<p class="hint">No tools found.</p>'};
   draw();$('#msearch').oninput=e=>draw(e.target.value);
   mb.onclick=()=>{m.hidden=!m.hidden;if(!m.hidden)$('#msearch').focus()}}

@@ -108,3 +108,12 @@ details.cbt-grid{margin-top:14px;border:1.5px solid var(--line);border-radius:14
 @media(min-width:900px){#cbt{max-width:760px;margin:0 auto}.cbt-text{font-size:18px}.opt{font-size:15px}}
 .opts .opt.ok{border-color:#1E9E5A;background:rgba(30,158,90,.14)}.opts .opt.bad{border-color:#C0392B;background:rgba(192,57,43,.12)}
 .opts .opt.ok b{background:#1E9E5A;color:#fff}.opts .opt.bad b{background:#C0392B;color:#fff}
+/* Study planner */
+#plan .filter{margin:0}#plan .sbox{margin:0}.fl{display:block;margin:0 0 12px}.fl span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}.err{color:#C0392B;font-weight:600;margin:6px 0}
+.tk{width:22px;height:22px;accent-color:var(--teal);flex:none}.pbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}.pbar i{display:block;height:100%;background:var(--orange)}
+.wknav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.wknav .btn{min-height:40px;padding:0 14px}
+.card.tdy{outline:2px solid var(--teal)}.gform{display:grid;gap:8px;margin-bottom:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal .dh{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:4px 0}
+.cd{position:relative;aspect-ratio:1;border:1.5px solid transparent;border-radius:12px;background:transparent;font-weight:600;font-size:13px}.cd.om{color:var(--muted);opacity:.55}.cd.td{border-color:var(--orange)}.cd.sel{background:var(--teal);color:#fff;opacity:1}
+.cd i{position:absolute;right:3px;bottom:3px;min-width:16px;height:16px;border-radius:9px;background:var(--orange);color:#0E1A1D;font:700 10px/16px sans-serif;font-style:normal;text-align:center}
+@media(min-width:900px){#plan{max-width:760px;margin:0 auto}}

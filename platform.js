@@ -39,6 +39,13 @@ if(B.getAttribute('data-page')==='chapter'){
 /* subject page ticks */
 $$('.row[data-u]').forEach(function(r){if(jget('ph.done',[]).indexOf(r.getAttribute('data-u'))>-1)r.classList.add('done')});
 
+
+/* home: today's plan summary (reads the planner's local data) */
+var tpn=$('#todayplan');
+if(tpn){try{var pl=JSON.parse(ls.get('ph.plan')||'null'),d=new Date(),k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),ts=((pl&&pl.tasks)||[]).filter(function(t){return t.date===k});
+ if(ts.length){tpn.textContent='';var dn=ts.filter(function(t){return t.done}).length;ts.slice(0,3).forEach(function(t){var r=el('a','row');r.href=R+'planner.html';var n=el('span','num',t.done?'\u2713':'\u2022');var x=el('div');x.appendChild(el('strong','',t.title));x.appendChild(el('small','',[t.subj,t.time].filter(Boolean).join(' \u00B7 ')));r.appendChild(n);r.appendChild(x);if(t.done)r.classList.add('done');tpn.appendChild(r)});
+  tpn.appendChild(el('p','',dn+' of '+ts.length+' done today'))}}catch(e){}}
+
 /* calculators filter */
 var cf=$('#cfilter');
 if(cf){var items=$$('[data-name]'),secs=$$('[data-sec]');cf.addEventListener('input',function(){var q=cf.value.trim().toLowerCase();items.forEach(function(i){i.hidden=q&&i.getAttribute('data-name').indexOf(q)<0});secs.forEach(function(s){s.hidden=!$$('[data-name]:not([hidden])',s).length});var e=$('#cempty');if(e)e.hidden=!!$$('[data-name]:not([hidden])').length})}
@@ -46,7 +53,7 @@ if(cf){var items=$$('[data-name]'),secs=$$('[data-sec]');cf.addEventListener('in
 /* search page */
 var sp=$('#sresults');
 if(sp){
- var inp=$('#sq'),chips=$('#schips'),cat='All',data=null,cats=['All','Lessons','Calculators','Subjects'];
+ var inp=$('#sq'),chips=$('#schips'),cat='All',data=null,cats=['All','Lessons','Calculators','Subjects','Pages'];
  var norm=function(s){return (s||'').toLowerCase().replace(/[^a-z0-9\u2080-\u2089\s]/g,' ')};
  function score(e,t){var T=norm(e[0]),S=norm(e[3]),sc=0;for(var i=0;i<t.length;i++){var w=t[i],p=T.indexOf(w);if(p<0&&S.indexOf(w)<0)return 0;sc+=p<0?1:(p===0||T.charAt(p-1)===' '?6:3)}if(T.trim()===t.join(' '))sc+=8;return sc}
  function show(){

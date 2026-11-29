@@ -382,3 +382,5 @@ summary::marker{color:var(--accent)}
 .nuc{display:inline-flex;align-items:center;white-space:nowrap}
 .nuc i{display:inline-flex;flex-direction:column;font-style:normal;font-size:.55em;line-height:1.1;margin-right:2px;text-align:right}
 .eqrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+
+.subj{flex-wrap:wrap}.subj a{flex:1 1 42%}
