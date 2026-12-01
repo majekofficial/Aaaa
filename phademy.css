@@ -384,3 +384,36 @@ summary::marker{color:var(--accent)}
 .eqrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 
 .subj{flex-wrap:wrap}.subj a{flex:1 1 42%}
+
+/* ===== Density v2 (29 Nov 2026): compact sizes for all calculator and hub pages ===== */
+body{font-size:13.5px;line-height:1.5}
+.container{width:min(1120px,calc(100% - 24px))}
+.brand,.wordmark{font-size:17px}.logo{width:28px;height:28px}
+.tool-hero{padding:12px 0 8px}.tool-hero h1{font-size:clamp(19px,3.2vw,26px);letter-spacing:-.5px;margin:0 0 4px}.tool-hero p{font-size:13px;margin:0}.crumb{font-size:11.5px}
+.panel{padding:12px;border-radius:14px}.panel h2{font-size:14.5px;margin:0 0 8px}
+.fields{gap:9px}.field label{font-size:12px;margin-bottom:4px}
+.field input,.field textarea,.field select,.row input,.row select{padding:8px 10px;font-size:14px;border-radius:10px}
+.btn{padding:9px 14px;font-size:13.5px;border-radius:10px}
+.result{padding:12px}.result strong{font-size:18px}.ans{font-size:18px;padding:6px 12px}.ans.plain{font-size:14px}
+.side h3{font-size:14px;margin:0 0 8px}
+.content-section h2{font-size:16px;margin:0 0 8px}.content-section h3{font-size:14px}.content-section p,.content-section li{font-size:13.5px}
+.related{gap:8px}.card{padding:12px;border-radius:14px}.card h3{font-size:14px}.card p{font-size:12px;margin:0 0 6px}.related .card{padding:10px}
+.hero{padding:18px 0 8px}.hero h1{font-size:clamp(20px,3.6vw,30px);letter-spacing:-.8px;margin:8px auto}.hero p{font-size:13.5px;margin:0 auto 12px}
+.section-head h2{font-size:16px}.search{padding:9px 12px 9px 38px;font-size:13.5px}
+.footer{padding:16px 0;font-size:12px}.footer-links{flex-wrap:wrap;gap:6px 12px}
+.prose h1{font-size:24px;letter-spacing:-.8px}
+.hctl select,.hctl button,.hctl .acct{height:32px;font-size:12px;border-radius:9px}
+.hctl .acct{display:grid;place-items:center;width:34px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.site-header .nav{min-height:50px}
+/* Density v2, theme layer (higher specificity rules) */
+:root[data-theme] .field input,:root[data-theme] .field textarea,:root[data-theme] .field select,:root[data-theme] .row input,:root[data-theme] .row select{padding:9px 11px;border-radius:11px}
+:root[data-theme] .field select,:root[data-theme] .row select{padding-right:32px;background-position:right 10px center}
+:root[data-theme] .row input,:root[data-theme] .row select{padding-top:8px;padding-bottom:8px}
+.result,:root[data-theme] .result{padding:12px;border-radius:14px}
+:root[data-theme] .kp.calc button{height:46px;font-size:18px;border-radius:13px}
+:root[data-theme] .kp.calc .mem{height:34px;font-size:13px;border-radius:10px}
+:root[data-theme] .kp.calc.c5 button{height:40px;font-size:13px;border-radius:11px}
+:root[data-theme] .tab{padding:7px;border-radius:10px}
+.wbtn,:root[data-theme] .wbtn{border-radius:11px;font-size:13.5px;padding:9px}
+:root[data-theme] .hero .chip{padding:6px 12px;font-size:12px}
+.eyebrow,:root[data-theme] .eyebrow{padding:4px 11px;font-size:11px}
